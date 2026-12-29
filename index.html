@@ -1,1 +1,56 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>Studio KitKat</title><style>body{margin:0;background:#000;color:#fff;font-family:-apple-system,sans-serif}.app{max-width:430px;margin:auto;min-height:100vh;padding:20px 18px}.s{display:none;min-height:92vh;flex-direction:column}.s.on{display:flex}.card{background:#16171a;border-radius:18px;padding:15px;margin:10px 0}.pill{border:0;border-radius:999px;padding:14px 22px;font-size:15px;font-weight:600;cursor:pointer}.strip{display:flex;gap:10px;overflow-x:auto;margin:14px 0 22px}.tile{min-width:104px;height:132px;border-radius:18px;padding:12px;display:flex;align-items:end;background:#1d4ed8;cursor:pointer}#sp{position:relative;overflow:hidden;border-radius:22px;padding:24px 16px}#sp::before{content:"";position:absolute;inset:-25%;z-index:0;filter:blur(18px);background:radial-gradient(circle at 50% 44%,rgba(95,216,224,.55),rgba(22,102,118,.48) 30%,#05090b 68%);animation:wv 12s ease-in-out infinite alternate}#sp>*{position:relative;z-index:1}@keyframes wv{from{transform:scale(1) translateY(0)}to{transform:scale(1.16) translateY(-16px)}}.pr{display:flex;align-items:center;gap:12px;background:#16171a;border-radius:16px;padding:10px;margin:8px 0}.th{width:54px;height:54px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}.tg{display:flex;justify-content:space-between;align-items:center;cursor:pointer}.sw{width:46px;height:26px;border-radius:999px;background:#4b5563;position:relative}.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:#b7d1ff}.sw.on::after{left:23px;background:#0b3b8c}.pn{flex:1;cursor:pointer}.dl{background:none;border:0;color:#9ca3af;font-size:16px;padding:6px;cursor:pointer}</style></head><body><div class="app"><section id="sp" class="s on" style="text-align:center;justify-content:space-between;background:radial-gradient(circle,#166676,#05090b 65%)"><div></div><div><h1>Studio KitKat</h1><p>Where the next wave of storytelling happens</p></div><button class="pill" style="background:#2c3036;color:#fff" onclick="go('wk')">Create with Studio KitKat</button></section><section id="wk" class="s"><button onclick="go('sp')" style="align-self:start;background:none;border:0;color:#fff;font-size:20px">X</button><h1>Welcome to Studio KitKat</h1><p>Create and organize shots, scenes, and avatars on your phone.</p><button class="pill" style="margin-top:auto;background:#fff;color:#000" onclick="go('hm')">Get started</button></section><section id="hm" class="s"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Studio KitKat</h2><button class="pill" style="padding:8px 12px" onclick="go('ac')">KK</button></div><div class="strip"><div class="tile" onclick="add('Video edit')">Edit video</div><div class="tile" style="background:#0284c7" onclick="add('Photo edit')">Edit photo</div><div class="tile" style="background:#334155" onclick="add('Avatar scene')">Use avatar</div></div><div style="display:flex;justify-content:space-between"><h3>Projects</h3><button class="pill" style="padding:7px 14px" onclick="add('')">+ New</button></div><div id="list"></div></section><section id="ac" class="s"><button onclick="go('hm')" style="align-self:start;background:none;border:0;color:#fff;font-size:18px">&lt; Account</button><div class="card"><b>KitKat Creator</b><br><small>kitkat0069 workspace</small></div><div class="card">54 Studio KitKat credits</div><div class="card tg" onclick="flip('wm')"><span>Visible watermarking</span><span id="wm" class="sw"></span></div><div class="card tg" onclick="flip('sv')"><span>Auto-save drafts</span><span id="sv" class="sw on"></span></div><div class="card" onclick="go('sp')">Replay splash wave</div><div class="card" style="color:#ff6b72" onclick="clr()">Delete all projects</div></section><script>var p=JSON.parse(localStorage.getItem("sk")||'["The Ties That Bind","Scene Draft 01"]');function go(id){document.querySelectorAll(".s").forEach(function(x){x.classList.remove("on")});document.getElementById(id).classList.add("on")}function draw(){document.getElementById("list").innerHTML=p.map(function(t){return "<div class=card>"+t+"</div>"}).join("")||"No projects"}function add(n){var t=n?n+" "+(p.length+1):prompt("Project name:");if(!t)return;p.unshift(t);localStorage.setItem("sk",JSON.stringify(p));draw();go("hm")}function clr(){p=[];localStorage.setItem("sk","[]");draw()}draw()var st=JSON.parse(localStorage.getItem("sk_cfg")||'{"wm":false,"sv":true}');var bgs=["linear-gradient(135deg,#7c5a3c,#291d16)","linear-gradient(135deg,#1d4ed8,#0f172a)","linear-gradient(135deg,#0f766e,#042f2e)"];function paint(){["wm","sv"].forEach(function(k){var e=document.getElementById(k);if(e)e.classList.toggle("on",!!st[k])})}function flip(k){st[k]=!st[k];localStorage.setItem("sk_cfg",JSON.stringify(st));paint()}draw=function(){document.getElementById("list").innerHTML=p.map(function(t,i){return "<div class=pr><div class=th style=background:"+bgs[i%3]+">"+t.slice(0,4).toUpperCase()+"</div><span>"+t+"</span></div>"}).join("")||"No projects";paint()};draw();function ren(i){var n=prompt("Rename project:",p[i]);if(!n)return;p[i]=n;localStorage.setItem("sk",JSON.stringify(p));draw()}function rm(i){p.splice(i,1);localStorage.setItem("sk",JSON.stringify(p));draw()}draw=function(){document.getElementById("list").innerHTML=p.map(function(t,i){return "<div class=pr><div class=th style=background:"+bgs[i%3]+">"+t.slice(0,4).toUpperCase()+"</div>"+"<span class=pn onclick=ren("+i+")>"+t+"</span>"+"<button class=dl onclick=rm("+i+")>X</button></div>"}).join("")||"No projects";paint()};draw();</script></div></body></html>
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Studio KitKat</title><style>
+body{margin:0;background:#000;color:#fff;font-family:-apple-system,sans-serif}
+.app{max-width:430px;margin:auto;min-height:100vh;padding:20px 18px;box-sizing:border-box}
+.s{display:none;min-height:92vh;flex-direction:column}.s.on{display:flex}
+#sp{position:relative;overflow:hidden;border-radius:22px;padding:24px 16px;text-align:center;justify-content:space-between}
+#sp::before{content:"";position:absolute;inset:-25%;z-index:0;filter:blur(18px);pointer-events:none;background:radial-gradient(circle at 50% 44%,rgba(95,216,224,.55),rgba(22,102,118,.48) 30%,#05090b 68%);animation:wv 12s ease-in-out infinite alternate}
+#sp>*{position:relative;z-index:2}
+@keyframes wv{from{transform:scale(1) translateY(0)}to{transform:scale(1.16) translateY(-16px)}}
+.card,.pr{background:#16171a;border-radius:16px;padding:14px;margin:8px 0}
+.pr{display:flex;align-items:center;gap:12px}
+.th{width:52px;height:52px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.pn{flex:1;cursor:pointer}.dl{background:none;border:0;color:#9ca3af;font-size:16px;padding:6px;cursor:pointer}
+.pill{border:0;border-radius:999px;padding:14px 22px;font-size:15px;font-weight:600;cursor:pointer}
+.strip{display:flex;gap:10px;overflow-x:auto;margin:14px 0 22px}
+.tile{min-width:104px;height:132px;border-radius:18px;padding:12px;display:flex;align-items:end;background:#1d4ed8;cursor:pointer}
+.tg{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.sw{width:46px;height:26px;border-radius:999px;background:#4b5563;position:relative}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:#b7d1ff}.sw.on::after{left:23px;background:#0b3b8c}
+</style></head><body><div class="app">
+<section id="sp" class="s on"><div></div><div><h1>Studio KitKat</h1><p>Where the next wave of storytelling happens</p></div>
+<button type="button" class="pill" style="background:#2c3036;color:#fff" onclick="go('wk')">Create with Studio KitKat</button></section>
+<section id="wk" class="s"><button type="button" onclick="go('sp')" style="align-self:start;background:none;border:0;color:#fff;font-size:20px">X</button>
+<h1>Welcome to Studio KitKat</h1><p>Create and organize shots, scenes, and avatars on your phone.</p>
+<button type="button" class="pill" style="margin-top:auto;background:#fff;color:#000" onclick="go('hm')">Get started</button></section>
+<section id="hm" class="s"><div style="display:flex;justify-content:space-between;align-items:center">
+<h2>Studio KitKat</h2><button type="button" class="pill" style="padding:8px 12px" onclick="go('ac')">KK</button></div>
+<div class="strip"><div class="tile" onclick="add('Video edit')">Edit video</div>
+<div class="tile" style="background:#0284c7" onclick="add('Photo edit')">Edit photo</div>
+<div class="tile" style="background:#334155" onclick="add('Avatar scene')">Use avatar</div></div>
+<div style="display:flex;justify-content:space-between"><h3>Projects</h3><button type="button" class="pill" style="padding:7px 14px" onclick="add('')">+ New</button></div>
+<div id="list"></div></section>
+<section id="ac" class="s"><button type="button" onclick="go('hm')" style="align-self:start;background:none;border:0;color:#fff;font-size:18px">&lt; Account</button>
+<div class="card"><b>KitKat Creator</b><br><small>kitkat0069 workspace</small></div>
+<div class="card">54 Studio KitKat credits</div>
+<div class="card tg" onclick="flip('wm')"><span>Visible watermarking</span><span id="wm" class="sw"></span></div>
+<div class="card tg" onclick="flip('sv')"><span>Auto-save drafts</span><span id="sv" class="sw on"></span></div>
+<div class="card" onclick="go('sp')">Replay splash wave</div>
+<div class="card" style="color:#ff6b72" onclick="clr()">Delete all projects</div></section>
+</div><script>
+var p=JSON.parse(localStorage.getItem("sk")||'["The Ties That Bind","Scene Draft 01"]');
+var st=JSON.parse(localStorage.getItem("sk_cfg")||'{"wm":false,"sv":true}');
+var bgs=["linear-gradient(135deg,#7c5a3c,#291d16)","linear-gradient(135deg,#1d4ed8,#0f172a)","linear-gradient(135deg,#0f766e,#042f2e)"];
+function go(id){document.querySelectorAll(".s").forEach(function(x){x.classList.remove("on")});document.getElementById(id).classList.add("on")}
+function paint(){["wm","sv"].forEach(function(k){var e=document.getElementById(k);if(e)e.classList.toggle("on",!!st[k])})}
+function flip(k){st[k]=!st[k];localStorage.setItem("sk_cfg",JSON.stringify(st));paint()}
+function ren(i){var n=prompt("Rename project:",p[i]);if(!n)return;p[i]=n;localStorage.setItem("sk",JSON.stringify(p));draw()}
+function rm(i){p.splice(i,1);localStorage.setItem("sk",JSON.stringify(p));draw()}
+function add(n){var t=n?n+" "+(p.length+1):prompt("Project name:");if(!t)return;p.unshift(t);localStorage.setItem("sk",JSON.stringify(p));draw();go("hm")}
+function clr(){p=[];localStorage.setItem("sk","[]");draw()}
+function draw(){document.getElementById("list").innerHTML=p.map(function(t,i){return '<div class="pr"><div class="th" style="background:'+bgs[i%3]+'">'+t.slice(0,4).toUpperCase()+'</div><span class="pn" onclick="ren('+i+')">'+t+'</span><button type="button" class="dl" onclick="rm('+i+')">X</button></div>'}).join("")||"No projects";paint()}
+draw();
+</script></body></html>
